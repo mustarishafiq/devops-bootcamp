@@ -1,0 +1,17 @@
+---
+- name: Install and configure Prometheus server on node1
+  hosts: node1
+  become: true
+  vars:
+    prometheus_scrape_configs:
+      - job_name: "prometheus"
+        static_configs:
+          - targets: ["localhost:9090"]
+      - job_name: "node_exporter"
+        static_configs:
+          - targets:
+              - "{{ hostvars['node1']['ansible_default_ipv4']['address'] }}:9100"
+              - "{{ hostvars['node2']['ansible_default_ipv4']['address'] }}:9100"
+
+  roles:
+    - prometheus.prometheus.prometheus
