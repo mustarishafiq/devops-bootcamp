@@ -1,0 +1,40 @@
+---
+- name: Configure nginx with Jinja2 templates and handlers
+  hosts: nodes
+  become: true
+  vars:
+    site_title: "DevOps Bootcamp Ansible 2"
+    site_owner: "mustarishafiq"
+    web_port: 80
+
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Render index.html from template
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Render nginx site configuration
+      ansible.builtin.template:
+        src: nginx-site.conf.j2
+        dest: /etc/nginx/sites-available/default
+        mode: "0644"
+      notify: Restart nginx
+
+    - name: Ensure nginx is started and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted

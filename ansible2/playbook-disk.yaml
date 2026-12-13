@@ -1,0 +1,15 @@
+---
+- name: Expand root partition and filesystem to 16GB
+  hosts: nodes
+  become: true
+
+  tasks:
+    - name: Grow partition 1 on nvme0n1 if free space exists
+      ansible.builtin.command: growpart /dev/nvme0n1 1
+      register: growpart_result
+      changed_when: "'CHANGED:' in growpart_result.stdout"
+      failed_when: growpart_result.rc not in [0, 1]
+
+    - name: Resize ext4 root filesystem
+      ansible.builtin.command: resize2fs /dev/nvme0n1p1
+      when: growpart_result.changed
