@@ -1,0 +1,7 @@
+services:
+  rackula:
+    image: ghcr.io/rackulalives/rackula:latest
+    container_name: rackula
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
