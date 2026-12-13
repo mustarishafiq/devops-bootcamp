@@ -1,0 +1,36 @@
+---
+- name: Deploy Prometheus & Grafana monitoring stack via Docker Compose
+  hosts: node1
+  become: true
+  vars:
+    docker_users:
+      - ubuntu
+
+  roles:
+    - geerlingguy.docker
+
+  tasks:
+    - name: Create /opt/monitoring directory
+      ansible.builtin.file:
+        path: /opt/monitoring
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
+
+    - name: Copy prometheus.yaml and compose.yaml
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "/opt/monitoring/{{ item }}"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0644"
+      loop:
+        - prometheus.yaml
+        - compose.yaml
+
+    - name: Start monitoring stack
+      ansible.builtin.command: docker compose up -d
+      args:
+        chdir: /opt/monitoring
+      changed_when: false
