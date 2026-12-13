@@ -1,0 +1,10 @@
+elastic-ip: 56.10.110.235
+web: https://web.pocketherbals.com
+tunnel: https://monitoring.pocketherbals.com
+ssl-mode: Flexible
+
+Nota:
+- Origin EC2 menjalankan web server pada port 80; Cloudflare SSL mode Flexible menyulitkan sambungan HTTPS antara pengguna dan Cloudflare.
+- Semakan `dig web.pocketherbals.com +short` memaparkan IP edge Cloudflare apabila status Proxied (oren) diaktifkan.
+- Cloudflare Tunnel (cloudflared) berjalan di subnet private melalui sambungan keluar (outbound) NAT Gateway tanpa membuka sebarang port masuk pada Security Group.
+- Selepas amali: terminate EC2, padam NAT Gateway, buang route NAT, dan release Elastic IP untuk elak caj AWS (kekalkan devops-vpc & devops-sg).
