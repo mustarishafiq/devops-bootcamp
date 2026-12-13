@@ -1,0 +1,7 @@
+Nota Docker Compose (Docker 4):
+- `docker compose up -d` : bina rangkaian dalaman automatik dan jalankan semua servis di latar belakang.
+- `docker compose ps` : semak status container dan port yang dipetakan.
+- `docker compose logs avatar` : lihat log khusus bagi servis avatar.
+- `docker compose down` : hentikan dan padam container serta rangkaian, tetapi named volume (`me:/data`) kekal disimpan.
+- `docker compose down -v` : padam container bersama named volume sekali.
+- Servis boleh berkomunikasi guna nama servis (contoh: `server:3000`) melalui DNS dalaman Docker Compose.
