@@ -8,3 +8,5 @@ override.tf
 override.tf.json
 .terraform.lock.hcl
 .DS_Store
+
+inventory.ini
