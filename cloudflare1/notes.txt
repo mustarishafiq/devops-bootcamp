@@ -1,0 +1,16 @@
+Domain: pocketherbals.com
+Nameservers:
+- eric.ns.cloudflare.com
+- elma.ns.cloudflare.com
+
+DNS Records:
+- A record web.pocketherbals.com (Proxied / orange cloud)
+- CNAME docs.pocketherbals.com -> mustarishafiq.github.io
+
+Portfolio URL: https://mustarishafiq.github.io
+Custom Domain Docs: https://docs.pocketherbals.com
+
+Nota:
+- Mode Proxied (oren) menyembunyikan IP asal dan mengaktifkan CDN/SSL Cloudflare.
+- Mode DNS only (kelabu) menghala terus ke IP/CNAME asal tanpa proksi Cloudflare.
+- Cloudflare Pages membolehkan preview URL automatik bagi setiap Pull Request sebelum merge ke main.
